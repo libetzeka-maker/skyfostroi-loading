@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body {
+    background: #12151d;
+    color: #e2e8f0;
+    padding: 26px 34px 40px 34px;
+    line-height: 1.55;
+  }
+  .top-title {
+    color: #ffbe3b;
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid #ffbe3b;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .section-header {
+    background: linear-gradient(90deg, rgba(255, 190, 59, 0.18) 0%, rgba(255, 190, 59, 0) 100%);
+    border-left: 4px solid #ffbe3b;
+    color: #ffbe3b;
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    margin: 26px 0 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .info-box {
+    background: #1a1f2b;
+    border: 1px solid #283042;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .info-box p {
+    margin-bottom: 8px;
+    font-size: 14.5px;
+  }
+  .info-box p:last-child { margin-bottom: 0; }
+  .info-box b { color: #ffbe3b; }
+
+  .rule-card {
+    background: #191e29;
+    border: 1px solid #262e3f;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .rule-title {
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .rule-title span {
+    color: #ffbe3b;
+    margin-right: 6px;
+  }
+  .rule-desc {
+    color: #cbd5e1;
+    font-size: 14.5px;
+    margin-bottom: 7px;
+  }
+  .punish {
+    color: #ff5e5e;
+    font-size: 14px;
+    font-weight: 700;
+    background: rgba(255, 94, 94, 0.08);
+    border-left: 3px solid #ff5e5e;
+    padding: 5px 10px;
+    border-radius: 0 4px 4px 0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-title">Правила сервера</div>
+
+  <div class="section-header">Общие положения</div>
+  <div class="info-box">
+    <p><b>Согласие:</b> Заходя на сервер, вы принимаете эти правила. Незнание не освобождает от ответственности. Вопросы задаются Высшей Администрации в Discord (#request).</p>
+    <p><b>Метка @:</b> Нарушение допускается по обоюдному согласию сторон.</p>
+    <p><b>Ивент:</b> Запланированное RP-событие от 10 человек с анонсом в #events за сутки.</p>
+    <p><b>Сроки наказаний:</b> PGag/PMute снимаются только через БД. Наказания «на всю сессию» действуют до рестарта сервера.</p>
+    <p><b>Золотое правило:</b> Поступайте с другими так, как хотите, чтобы поступали с вами.</p>
+    <p><b>Рецидив:</b> Когда пункты наказаний исчерпаны, прошлый срок умножается на коэффициент. Администратор вправе просто повторить последнее наказание вместо умножения.</p>
+  </div>
+
+  <div class="section-header">Основные правила сервера</div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>1.</span> Нарушение работы сервера</div>
+    <div class="rule-desc">Залагивание и любые действия, намеренно ломающие сервер или клиенты игроков.</div>
+    <div class="punish">Наказание: Перманентный бан.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>2.</span> Помеха физикой (@)</div>
+    <div class="rule-desc">Запрещено толкать игроков или энтити пропами и физганом (исключение: лаги сервера).</div>
+    <div class="punish">Наказания: Предупреждение / бан до 6 часов → бан до 4 дней → бан от 7 дней (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>3.</span> Помеха ивенту</div>
+    <div class="rule-desc">Запрещено мешать проведению запланированных мероприятий.</div>
+    <div class="punish">Наказание: Предупреждение / бан до конца ивента / jail до 600 сек.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>4.</span> Реклама</div>
+    <div class="rule-desc">Запрещены ссылки на мошеннические ресурсы, шок-контент, скримеры и пиар сторонних проектов. Запрещено упоминать конкурентов (другие сервера GMod) с целью переманить игроков или очернить проект (конструктивная критика допускается только в #request).</div>
+    <div class="punish">Наказание: Перманентный бан / внесение в ETR.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>4.1.</span> Реклама в нике</div>
+    <div class="rule-desc">Запрещены любые ссылки на сторонние сайты в никнейме.</div>
+    <div class="punish">Наказания: Кик (с требованием сменить ник) → бан до 24 часов → перманентный бан.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>5.</span> Обман администрации</div>
+    <div class="rule-desc">Запрещено вводить администрацию в заблуждение.</div>
+    <div class="punish">Наказания: Бан до 30 дней (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>6.</span> Оскорбления и дискриминация (@)</div>
+    <div class="rule-desc">Запрещены оскорбления, жёсткие провокации, упоминание родных в негативном ключе и любая дискриминация.</div>
+    <div class="punish">Наказания: Предупреждение / кик → gag/mute до 15 мин → gag/mute до конца сессии → gag/mute на 3 часа.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>6.1.</span> Доксинг (@)</div>
+    <div class="rule-desc">Распространение непубличных личных данных игроков без их согласия.</div>
+    <div class="punish">Наказание: Бан до 15 дней.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>7.</span> Звуковой спам (@)</div>
+    <div class="rule-desc">Запрещено включать музыку и звуки (Soundpad и др.) в голосовой чат.</div>
+    <div class="punish">Наказания: Gag до 15 мин → gag до 30 мин → gag до конца сессии → pgag.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>7.1.</span> Текстовый спам</div>
+    <div class="rule-desc">Запрещён спам и флуд в текстовый чат.</div>
+    <div class="punish">Наказания: Предупреждение / кик → gag/mute до 30 мин → gag/mute до конца сессии → pgag/pmute.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>8.</span> Некачественный звук (@)</div>
+    <div class="rule-desc">Запрещено использовать программы для изменения голоса, если речь неразборчива, раздражает или фонит.</div>
+    <div class="punish">Наказания: Gag до 30 мин → gag до конца сессии → pgag.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>9.</span> Багоюз</div>
+    <div class="rule-desc">Использование багов, вызывающих лаги, краши или помехи игре.</div>
+    <div class="punish">Наказания: Бан до 6 месяцев → перманентный бан.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>10.</span> Выдача себя за персонал</div>
+    <div class="rule-desc">Запрещено выдавать себя за Администратора или Диспетчера.</div>
+    <div class="punish">Наказания: Предупреждение / кик → бан до 48 часов → бан от 7 суток (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>10.1.</span> Копирование игроков</div>
+    <div class="rule-desc">Запрещено выдавать себя за другого игрока (копировать ник или аватар).</div>
+    <div class="punish">Наказания: Предупреждение / бан до 24 часов.</div>
+  </div>
+
+  <div class="section-header">Правила режима Metrostroi</div>
+  <div class="info-box">
+    <p><b>Диспетчер (ДЦХ/ДСП):</b> Главный на всей линии. Имеет право игнорировать правила ниже для поддержания порядка и отдавать любые приказы для восстановления движения.</p>
+    <p><b>Блок-Пост (ДСЦП / БП):</b> Главный только в пределах зоны, назначенной Диспетчером. Подчиняется ДЦХ.</p>
+    <p><b>Администратор:</b> Не вмешивается в движение, если не нарушаются общие правила сервера.</p>
+    <p><b>Логика режима:</b> Неописанные в Регламенте или Правилах ситуации решаются по логике реального метрополитена.</p>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A1.</span> Нарушения Диспетчера (@)</div>
+    <div class="rule-desc">ДЦХ обязан соблюдать Регламент, не игнорировать линию, не отдавать хаотичных приказов, не грубить и не выдумывать свои правила.</div>
+    <div class="punish">Наказание: Снятие с поста / запрет профессии.</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A1.1.</span> Неподчинение Диспетчеру (@)</div>
+    <div class="rule-desc">Игрок обязан выполнять приказы ДЦХ (исключение: приказы, нарушающие логику режима или здравый смысл).</div>
+    <div class="punish">Наказания: Предупреждение / бан до 12 часов → бан 48 часов (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A2.</span> Саботаж при Диспетчере (@)</div>
+    <div class="rule-desc">Блокировка путей, снятие напряжения, езда против хода и имитация поломок без одобрения ДЦХ.</div>
+    <div class="punish">Наказания: Предупреждение / бан до 12 часов → бан от 24 часов (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A2.1.</span> Самовольный перевод стрелок (@)</div>
+    <div class="rule-desc">Перевод стрелок и открытие маршрутов без разрешения ДЦХ.</div>
+    <div class="punish">Наказания: Предупреждение / jail до 600 сек → бан до 24 часов → бан от 48 часов (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A2.2.</span> Самовольное снятие напряжения (@)</div>
+    <div class="rule-desc">Отключение напряжения на участке/подстанции без ДЦХ, если это лишило тяги других игроков (исключение: авария с обязательным докладом в чат).</div>
+    <div class="punish">Наказания: Предупреждение / бан до 12 часов → бан от 48 часов (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A3.</span> Несанкционированная сцепка (@)</div>
+    <div class="rule-desc">Сцепка с чужим составом без разрешения владельца или приказа ДЦХ (исключение: случайность или аварийная буксировка).</div>
+    <div class="punish">Наказания: Предупреждение / бан до 24 часов → бан от 48 часов (x1.5).</div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-title"><span>A4.</span> Блокировка спавном (@)</div>
