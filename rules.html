@@ -2,308 +2,171 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<title>SkyfoStroi Project — Загрузка сервера</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-  body {
-    background: #12151d;
-    color: #e2e8f0;
-    padding: 26px 34px 40px 34px;
-    line-height: 1.55;
-  }
-  .top-title {
-    color: #ffbe3b;
-    font-size: 28px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    border-bottom: 2px solid #ffbe3b;
-    padding-bottom: 12px;
-    margin-bottom: 24px;
-  }
-  .section-header {
-    background: linear-gradient(90deg, rgba(255, 190, 59, 0.18) 0%, rgba(255, 190, 59, 0) 100%);
-    border-left: 4px solid #ffbe3b;
-    color: #ffbe3b;
-    font-size: 19px;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 10px 16px;
-    margin: 26px 0 14px 0;
-    border-radius: 0 6px 6px 0;
-  }
-  .info-box {
-    background: #1a1f2b;
-    border: 1px solid #283042;
-    border-radius: 6px;
-    padding: 16px 20px;
-    margin-bottom: 18px;
-  }
-  .info-box p {
-    margin-bottom: 8px;
-    font-size: 14.5px;
-  }
-  .info-box p:last-child { margin-bottom: 0; }
-  .info-box b { color: #ffbe3b; }
-
-  .rule-card {
-    background: #191e29;
-    border: 1px solid #262e3f;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 10px;
-  }
-  .rule-title {
-    color: #ffffff;
-    font-size: 15.5px;
-    font-weight: 700;
-    margin-bottom: 5px;
-  }
-  .rule-title span {
-    color: #ffbe3b;
-    margin-right: 6px;
-  }
-  .rule-desc {
-    color: #cbd5e1;
-    font-size: 14.5px;
-    margin-bottom: 7px;
-  }
-  .punish {
-    color: #ff5e5e;
-    font-size: 14px;
-    font-weight: 700;
-    background: rgba(255, 94, 94, 0.08);
-    border-left: 3px solid #ff5e5e;
-    padding: 5px 10px;
-    border-radius: 0 4px 4px 0;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow:hidden;width:100vw;height:100vh;position:relative}
+.slideshow{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1);transition:opacity 1.8s ease-in-out,transform 10s linear}
+.slide.active{opacity:1;transform:scale(1.07)}
+.overlay{position:fixed;inset:0;z-index:2;background:radial-gradient(circle at center,rgba(9,11,16,0.45) 0%,rgba(9,11,16,0.92) 100%)}
+.header-info{position:relative;z-index:3;padding:45px 60px;display:flex;justify-content:space-between;align-items:center}
+.server-title{font-size:44px;font-weight:800;letter-spacing:-0.5px;text-shadow:0 4px 20px rgba(0,0,0,0.8)}
+.map-badge{background:rgba(15,20,32,0.8);border:1px solid rgba(0,198,255,0.4);padding:12px 22px;border-radius:12px;font-size:15px;color:#00c6ff;font-weight:600;box-shadow:0 8px 25px rgba(0,0,0,0.5)}
+.loading-box{position:fixed;left:0;right:0;bottom:22%;width:100%;z-index:4;padding:10px 0}
+.status-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:68px;padding:0 60px;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,0.9)}
+#status-text{color:#f1f5f9;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85%}
+#percent-text{color:#00c6ff;font-weight:800;font-family:Consolas,monospace;font-size:18px}
+.track-wrapper{position:relative;width:100%}
+.train-runner{position:absolute;bottom:14px;left:5%;transform:translateX(-85%);height:62px;pointer-events:none;transition:left 0.35s ease-out;z-index:6;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.85))}
+.train-runner canvas,.train-runner img{height:62px;width:auto;display:block;transform:scaleX(-1)}
+.headlight{position:absolute;right:-35px;top:38%;width:55px;height:18px;background:radial-gradient(ellipse at left,rgba(255,248,200,0.9) 0%,rgba(255,240,150,0) 75%);pointer-events:none}
+.progress-track{width:100%;height:14px;background:rgba(255,255,255,0.1);overflow:hidden;position:relative}
+.progress-fill{width:5%;height:100%;background:linear-gradient(90deg,#0072ff,#00c6ff,#38ef7d);background-size:200% 100%;transition:width 0.35s ease-out;animation:gradientMove 2.5s linear infinite;box-shadow:0 0 18px rgba(0,198,255,0.75)}
+.file-info{margin-top:10px;padding:0 60px;font-size:13px;color:#cbd5e1;display:flex;justify-content:space-between;text-shadow:0 2px 8px rgba(0,0,0,0.9)}
+@keyframes gradientMove{0%{background-position:100% 0}100%{background-position:-100% 0}}
 </style>
 </head>
 <body>
-
-  <div class="top-title">Правила сервера</div>
-
-  <div class="section-header">Общие положения</div>
-  <div class="info-box">
-    <p><b>Согласие:</b> Заходя на сервер, вы принимаете эти правила. Незнание не освобождает от ответственности. Вопросы задаются Высшей Администрации в Discord (#request).</p>
-    <p><b>Метка @:</b> Нарушение допускается по обоюдному согласию сторон.</p>
-    <p><b>Ивент:</b> Запланированное RP-событие от 10 человек с анонсом в #events за сутки.</p>
-    <p><b>Сроки наказаний:</b> PGag/PMute снимаются только через БД. Наказания «на всю сессию» действуют до рестарта сервера.</p>
-    <p><b>Золотое правило:</b> Поступайте с другими так, как хотите, чтобы поступали с вами.</p>
-    <p><b>Рецидив:</b> Когда пункты наказаний исчерпаны, прошлый срок умножается на коэффициент. Администратор вправе просто повторить последнее наказание вместо умножения.</p>
-  </div>
-
-  <div class="section-header">Основные правила сервера</div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>1.</span> Нарушение работы сервера</div>
-    <div class="rule-desc">Залагивание и любые действия, намеренно ломающие сервер или клиенты игроков.</div>
-    <div class="punish">Наказание: Перманентный бан.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>2.</span> Помеха физикой (@)</div>
-    <div class="rule-desc">Запрещено толкать игроков или энтити пропами и физганом (исключение: лаги сервера).</div>
-    <div class="punish">Наказания: Предупреждение / бан до 6 часов → бан до 4 дней → бан от 7 дней (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>3.</span> Помеха ивенту</div>
-    <div class="rule-desc">Запрещено мешать проведению запланированных мероприятий.</div>
-    <div class="punish">Наказание: Предупреждение / бан до конца ивента / jail до 600 сек.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>4.</span> Реклама</div>
-    <div class="rule-desc">Запрещены ссылки на мошеннические ресурсы, шок-контент, скримеры и пиар сторонних проектов. Запрещено упоминать конкурентов (другие сервера GMod) с целью переманить игроков или очернить проект (конструктивная критика допускается только в #request).</div>
-    <div class="punish">Наказание: Перманентный бан / внесение в ETR.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>4.1.</span> Реклама в нике</div>
-    <div class="rule-desc">Запрещены любые ссылки на сторонние сайты в никнейме.</div>
-    <div class="punish">Наказания: Кик (с требованием сменить ник) → бан до 24 часов → перманентный бан.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>5.</span> Обман администрации</div>
-    <div class="rule-desc">Запрещено вводить администрацию в заблуждение.</div>
-    <div class="punish">Наказания: Бан до 30 дней (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>6.</span> Оскорбления и дискриминация (@)</div>
-    <div class="rule-desc">Запрещены оскорбления, жёсткие провокации, упоминание родных в негативном ключе и любая дискриминация.</div>
-    <div class="punish">Наказания: Предупреждение / кик → gag/mute до 15 мин → gag/mute до конца сессии → gag/mute на 3 часа.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>6.1.</span> Доксинг (@)</div>
-    <div class="rule-desc">Распространение непубличных личных данных игроков без их согласия.</div>
-    <div class="punish">Наказание: Бан до 15 дней.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>7.</span> Звуковой спам (@)</div>
-    <div class="rule-desc">Запрещено включать музыку и звуки (Soundpad и др.) в голосовой чат.</div>
-    <div class="punish">Наказания: Gag до 15 мин → gag до 30 мин → gag до конца сессии → pgag.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>7.1.</span> Текстовый спам</div>
-    <div class="rule-desc">Запрещён спам и флуд в текстовый чат.</div>
-    <div class="punish">Наказания: Предупреждение / кик → gag/mute до 30 мин → gag/mute до конца сессии → pgag/pmute.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>8.</span> Некачественный звук (@)</div>
-    <div class="rule-desc">Запрещено использовать программы для изменения голоса, если речь неразборчива, раздражает или фонит.</div>
-    <div class="punish">Наказания: Gag до 30 мин → gag до конца сессии → pgag.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>9.</span> Багоюз</div>
-    <div class="rule-desc">Использование багов, вызывающих лаги, краши или помехи игре.</div>
-    <div class="punish">Наказания: Бан до 6 месяцев → перманентный бан.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>10.</span> Выдача себя за персонал</div>
-    <div class="rule-desc">Запрещено выдавать себя за Администратора или Диспетчера.</div>
-    <div class="punish">Наказания: Предупреждение / кик → бан до 48 часов → бан от 7 суток (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>10.1.</span> Копирование игроков</div>
-    <div class="rule-desc">Запрещено выдавать себя за другого игрока (копировать ник или аватар).</div>
-    <div class="punish">Наказания: Предупреждение / бан до 24 часов.</div>
-  </div>
-
-  <div class="section-header">Правила режима Metrostroi</div>
-  <div class="info-box">
-    <p><b>Диспетчер (ДЦХ/ДСП):</b> Главный на всей линии. Имеет право игнорировать правила ниже для поддержания порядка и отдавать любые приказы для восстановления движения.</p>
-    <p><b>Блок-Пост (ДСЦП / БП):</b> Главный только в пределах зоны, назначенной Диспетчером. Подчиняется ДЦХ.</p>
-    <p><b>Администратор:</b> Не вмешивается в движение, если не нарушаются общие правила сервера.</p>
-    <p><b>Логика режима:</b> Неописанные в Регламенте или Правилах ситуации решаются по логике реального метрополитена.</p>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A1.</span> Нарушения Диспетчера (@)</div>
-    <div class="rule-desc">ДЦХ обязан соблюдать Регламент, не игнорировать линию, не отдавать хаотичных приказов, не грубить и не выдумывать свои правила.</div>
-    <div class="punish">Наказание: Снятие с поста / запрет профессии.</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A1.1.</span> Неподчинение Диспетчеру (@)</div>
-    <div class="rule-desc">Игрок обязан выполнять приказы ДЦХ (исключение: приказы, нарушающие логику режима или здравый смысл).</div>
-    <div class="punish">Наказания: Предупреждение / бан до 12 часов → бан 48 часов (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A2.</span> Саботаж при Диспетчере (@)</div>
-    <div class="rule-desc">Блокировка путей, снятие напряжения, езда против хода и имитация поломок без одобрения ДЦХ.</div>
-    <div class="punish">Наказания: Предупреждение / бан до 12 часов → бан от 24 часов (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A2.1.</span> Самовольный перевод стрелок (@)</div>
-    <div class="rule-desc">Перевод стрелок и открытие маршрутов без разрешения ДЦХ.</div>
-    <div class="punish">Наказания: Предупреждение / jail до 600 сек → бан до 24 часов → бан от 48 часов (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A2.2.</span> Самовольное снятие напряжения (@)</div>
-    <div class="rule-desc">Отключение напряжения на участке/подстанции без ДЦХ, если это лишило тяги других игроков (исключение: авария с обязательным докладом в чат).</div>
-    <div class="punish">Наказания: Предупреждение / бан до 12 часов → бан от 48 часов (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A3.</span> Несанкционированная сцепка (@)</div>
-    <div class="rule-desc">Сцепка с чужим составом без разрешения владельца или приказа ДЦХ (исключение: случайность или аварийная буксировка).</div>
-    <div class="punish">Наказания: Предупреждение / бан до 24 часов → бан от 48 часов (x1.5).</div>
-  </div>
-
-  <div class="rule-card">
-    <div class="rule-title"><span>A4.</span> Блокировка спавном (@)</div>
-   <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-  body { background: #12151d; color: #e2e8f0; padding: 24px 32px 40px; line-height: 1.55; }
-  h1 { color: #ffbe3b; font-size: 28px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; border-bottom: 2px solid #ffbe3b; padding-bottom: 10px; margin-bottom: 20px; }
-  h2 { background: linear-gradient(90deg, rgba(255,190,59,.18) 0%, rgba(255,190,59,0) 100%); border-left: 4px solid #ffbe3b; color: #ffbe3b; font-size: 18px; font-weight: 700; text-transform: uppercase; padding: 9px 14px; margin: 24px 0 12px; border-radius: 0 6px 6px 0; }
-  .box { background: #1a1f2b; border: 1px solid #283042; border-radius: 6px; padding: 14px 18px; margin-bottom: 16px; }
-  .box p { margin-bottom: 6px; font-size: 14.5px; }
-  .box p:last-child { margin-bottom: 0; }
-  .box b { color: #ffbe3b; }
-  .r { background: #191e29; border: 1px solid #262e3f; border-radius: 6px; padding: 12px 16px; margin-bottom: 9px; }
-  .t { color: #fff; font-size: 15.5px; font-weight: 700; margin-bottom: 4px; }
-  .t span { color: #ffbe3b; margin-right: 5px; }
-  .d { color: #cbd5e1; font-size: 14.5px; margin-bottom: 6px; }
-  .p { color: #ff5e5e; font-size: 14px; font-weight: 700; background: rgba(255,94,94,.09); border-left: 3px solid #ff5e5e; padding: 4px 10px; border-radius: 0 4px 4px 0; }
-</style>
-</head>
-<body>
-<h1>Правила сервера</h1>
-<div id="app"></div>
+<div class="slideshow" id="slideshow"></div>
+<div class="overlay"></div>
+<div class="header-info">
+<div class="server-title">SkyfoStroi Project</div>
+<div class="map-badge" id="map-name">Карта: загрузка...</div>
+</div>
+<div class="loading-box">
+<div class="status-row">
+<span id="status-text">Подключение к серверу...</span>
+<span id="percent-text">0%</span>
+</div>
+<div class="track-wrapper">
+<div class="train-runner" id="train-runner">
+<div class="headlight"></div>
+<img id="train-src" src="train.png" alt="Metro" style="display:none" crossorigin="anonymous">
+<canvas id="train-canvas"></canvas>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+</div>
+<div class="file-info">
+<span id="file-current">Ожидание списка файлов...</span>
+<span id="file-counter">0 / 0</span>
+</div>
+</div>
 <script>
-const sections = [
-  {
-    title: "Общие положения",
-    notes: [
-      ["Согласие", "Заходя на сервер, вы принимаете эти правила. Незнание не освобождает от ответственности. Вопросы задаются Высшей Администрации в Discord (#request)."],
-      ["Метка @", "Нарушение допускается по обоюдному согласию сторон."],
-      ["Ивент", "Запланированное RP-событие от 10 человек с анонсом в #events за сутки."],
-      ["Сроки наказаний", "PGag/PMute снимаются только через БД. Наказания «на всю сессию» действуют до рестарта сервера."],
-      ["Золотое правило", "Поступайте с другими так, как хотите, чтобы поступали с вами."],
-      ["Рецидив", "Когда пункты наказаний исчерпаны, прошлый срок умножается на коэффициент. Администратор вправе просто повторить последнее наказание вместо умножения."]
-    ]
-  },
-  {
-    title: "Основные правила сервера",
-    rules: [
-      ["1.", "Нарушение работы сервера", "Залагивание и любые действия, намеренно ломающие сервер или клиенты игроков.", "Наказание: Перманентный бан."],
-      ["2.", "Помеха физикой (@)", "Запрещено толкать игроков или энтити пропами и физганом (исключение: лаги сервера).", "Наказания: Предупреждение / бан до 6 часов → бан до 4 дней → бан от 7 дней (x1.5)."],
-      ["3.", "Помеха ивенту", "Запрещено мешать проведению запланированных мероприятий.", "Наказание: Предупреждение / бан до конца ивента / jail до 600 сек."],
-      ["4.", "Реклама", "Запрещены ссылки на мошеннические ресурсы, шок-контент, скримеры и пиар сторонних проектов. Запрещено упоминать конкурентов (другие сервера GMod) с целью переманить игроков или очернить проект (конструктивная критика допускается только в #request).", "Наказание: Перманентный бан / внесение в ETR."],
-      ["4.1.", "Реклама в нике", "Запрещены любые ссылки на сторонние сайты в никнейме.", "Наказания: Кик (с требованием сменить ник) → бан до 24 часов → перманентный бан."],
-      ["5.", "Обман администрации", "Запрещено вводить администрацию в заблуждение.", "Наказания: Бан до 30 дней (x1.5)."],
-      ["6.", "Оскорбления и дискриминация (@)", "Запрещены оскорбления, жёсткие провокации, упоминание родных в негативном ключе и любая дискриминация.", "Наказания: Предупреждение / кик → gag/mute до 15 мин → gag/mute до конца сессии → gag/mute на 3 часа."],
-      ["6.1.", "Доксинг (@)", "Распространение непубличных личных данных игроков без их согласия.", "Наказание: Бан до 15 дней."],
-      ["7.", "Звуковой спам (@)", "Запрещено включать музыку и звуки (Soundpad и др.) в голосовой чат.", "Наказания: Gag до 15 мин → gag до 30 мин → gag до конца сессии → pgag."],
-      ["7.1.", "Текстовый спам", "Запрещён спам и флуд в текстовый чат.", "Наказания: Предупреждение / кик → gag/mute до 30 мин → gag/mute до конца сессии → pgag/pmute."],
-      ["8.", "Некачественный звук (@)", "Запрещено использовать программы для изменения голоса, если речь неразборчива, раздражает или фонит.", "Наказания: Gag до 30 мин → gag до конца сессии → pgag."],
-      ["10.", "Багоюз", "Использование багов, вызывающих лаги, краши или помехи игре.", "Наказания: Бан до 6 месяцев → перманентный бан."],
-      ["11.", "Выдача себя за персонал", "Запрещено выдавать себя за Администратора или Диспетчера.", "Наказания: Предупреждение / кик → бан до 48 часов → бан от 7 суток (x1.5)."],
-      ["11.1.", "Копирование игроков", "Запрещено выдавать себя за другого игрока (копировать ник или аватар).", "Наказания: Предупреждение / бан до 24 часов."]
-    ]
-  },
-  {
-    title: "Правила режима Metrostroi",
-    notes: [
-      ["Диспетчер (ДЦХ/ДСП)", "Главный на всей линии. Имеет право игнорировать правила ниже для поддержания порядка и отдавать любые приказы для восстановления движения."],
-      ["Блок-Пост (ДСЦП / БП)", "Главный только в пределах зоны, назначенной Диспетчером. Подчиняется ДЦХ."],
-      ["Администратор", "Не вмешивается в движение, если не нарушаются общие правила сервера."],
-      ["Логика режима", "Неописанные в Регламенте или Правилах ситуации решаются по логике реального метрополитена."]
-    ],
-    rules: [
-      ["A1.", "Нарушения Диспетчера (@)", "ДЦХ обязан соблюдать Регламент, не игнорировать линию, не отдавать хаотичных приказов, не грубить и не выдумывать свои правила.", "Наказание: Снятие с поста / запрет профессии."],
-      ["A1.1.", "Неподчинение Диспетчеру (@)", "Игрок обязан выполнять приказы ДЦХ (исключение: приказы, нарушающие логику режима или здравый смысл).", "Наказания: Предупреждение / бан до 12 часов → бан 48 часов (x1.5)."],
-      ["A2.", "Саботаж при Диспетчере (@)", "Блокировка путей, снятие напряжения, езда против хода и имитация поломок без одобрения ДЦХ.", "Наказания: Предупреждение / бан до 12 часов → бан от 24 часов (x1.5)."],
-      ["A2.1.", "Самовольный перевод стрелок (@)", "Перевод стрелок и открытие маршрутов без разрешения ДЦХ.", "Наказания: Предупреждение / jail до 600 сек → бан до 24 часов → бан от 48 часов (x1.5)."],
-      ["A2.2.", "Самовольное снятие напряжения (@)", "Отключение напряжения на участке/подстанции без ДЦХ, если это лишило тяги других игроков (исключение: авария с обязательным докладом в чат).", "Наказания: Предупреждение / бан до 12 часов → бан от 48 часов (x1.5)."],
-      ["A3.", "Несанкционированная сцепка (@)", "Сцепка с чужим составом без разрешения владельца или приказа ДЦХ (исключение: случайность или аварийная буксировка).", "Наказания: Предупреждение / бан до 24 часов → бан от 48 часов (x1.5)."],
-      ["A4.", "Блокировка спавном (@)", "Спавн поезда, перекрывающий движение другим составам.", "Наказания: Предупреждение / бан до 12 часов → бан от 48 часов (x1.5)."],
-      ["A4.1.", "Помеха на путях и механизмах (@)", "Спавн объектов на путях (включая перегоны) или манипуляция воротами, шлагбаумами и стрелками для помехи движению. Нарушение засчитывается, даже если рядом нет поездов (исключение: Диспетчер).", "Наказания: Бан до 48 часов → бан до 7 дней → бан до 14 дней → бан от 30 дней (x1.5)."],
-      ["A4.2.", "Создание аварии (@)", "Действия из пункта A4.1, которые привели к столкновению или сходу чужого состава (исключение: Диспетчер).", "Наказания: Бан до 48 часов → бан до 7 дней → бан до 14 дней → бан от 30 дней (x1.5)."],
-      ["A4.3.", "Захламление депо (@)", "Запрещено спавнить больше составов, чем вы используете, и мешать манёврам в депо (исключение: разрешение ДЦХ/Админа или отсутствие помех).", "Наказания: Предупреждение / кик + удаление составов → бан до 6 часов → бан от 12 часов (x1.5)."],
-      ["A6.", "Аварийные приказы Диспетчера", "ДЦХ запрещено отдавать приказы, ведущие к крушению, аварии или нарушению правил. Умысел не важен — оценивается сам факт и последствия.", "Наказания: Предупреждение / кик → снятие с поста → запрет профессии."],
-      ["A7.", "Выезд без доклада (@)", "Выезд на линию разрешён только после согласования: с ДЦХ → если его нет, с Блок-Постом зоны → если нет никого, по договорённости с игроками на линии.", "Наказания: Предупреждение / кик + удаление состава → бан до 6 часов → бан от 24 часов (x1.5)."],
-      ["A8.", "Отказ сократить состав", "Игрок обязан уменьшить число вагонов по требованию ДЦХ или Администратора.", "Наказания: Удаление состава + предупреждение / удаление + jail до 1200 сек → бан до 12 часов → бан от 24 часов (x1.5)."],
-      ["A9.", "Флуд системами поезда (@)", "Спам кнопками, информаторами и объявлениями без необходимости.", "Наказания: Предупреждение / jail до 600 сек → бан до 6 часов → бан от 24 часов (x1.5)."],
-      ["A10.", "Срыв пломб (@)", "Срыв пломб (АРС/АЛС/УАВА/РП и др.) без разрешения ДЦХ при его наличии.", "Наказания: Предупреждение + переспавн состава / бан до 6 часов → бан до 12 часов → бан от 24 часов (x1.5)."],
-      ["A11.", "AFK на линии (@)", "Запрещено оставлять состав на путях без присмотра дольше 10 минут. Если игрок не отвечает на обращения, состав считается брошенным. При уходе удаляйте поезд или убирайте в тупик.", "Наказания: Удаление состава → бан до 4 часов."],
-      ["A12.", "Модификация состава на линии (@)", "Использование E2, Wire или Toolgun на составе на линии без разрешения ДЦХ.", "Наказания: Предупреждение + удаление состава / бан 6 часов → бан 12 часов (x1.5)."],
-      ["A13.", "Засорение радиоэфира (@)", "Разговоры не по делу в поездной рации, мешающие ДЦХ.", "Наказания: Предупреждение + удаление состава / бан 6 часов → бан 12 часов (x1.5)."],
+// Автоматически вырезаем фон тоннеля вокруг вагона поезда
+const trainImg = document.getElementById('train-src');
+const trainCanvas = document.getElementById('train-canvas');
+trainImg.onload = function() {
+  const w = trainImg.naturalWidth;
+  const h = trainImg.naturalHeight;
+  trainCanvas.width = w;
+  trainCanvas.height = h;
+  const ctx = trainCanvas.getContext('2d');
+  ctx.drawImage(trainImg, 0, 0);
+  try {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    // Находим левую границу морды поезда и убираем бетонную стену слева и сверху
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const r = d[i], g = d[i+1], b = d[i+2];
+        // Убираем серый/коричневый бетон тоннеля слева от кабины (до ~13.5% ширины) и сверху над крышей (до ~9% высоты)
+        const isWallLeft = x < w * 0.136 && !(x > w * 0.12 && y > h * 0.22 && y < h * 0.85 && r > 120 && g > 100 && b < 70);
+        const isCeiling = y < h * 0.095;
+        if (isWallLeft || isCeiling) {
+          d[i+3] = 0;
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  } catch (e) {
+    trainCanvas.style.display = 'none';
+    trainImg.style.display = 'block';
+  }
+};
+trainImg.onerror = function() {
+  // Резервный вариант, если train.png не найден рядом
+  trainCanvas.style.display = 'none';
+};
 
+const backgrounds = [
+  '1.jpg',
+  '2.jpg',
+  '3.jpg'
+];
+const slideshowEl = document.getElementById('slideshow');
+backgrounds.forEach((src, index) => {
+  const div = document.createElement('div');
+  div.className = 'slide' + (index === 0 ? ' active' : '');
+  div.style.backgroundImage = `url('${src}')`;
+  slideshowEl.appendChild(div);
+});
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+if (slides.length > 1) {
+  setInterval(() => {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 6000);
+}
+let filesTotal = 0;
+let filesNeeded = 0;
+let currentPercent = 5;
+const fillEl = document.getElementById('progress-fill');
+const trainEl = document.getElementById('train-runner');
+const percentEl = document.getElementById('percent-text');
+const statusEl = document.getElementById('status-text');
+const fileCurrentEl = document.getElementById('file-current');
+const fileCounterEl = document.getElementById('file-counter');
+function setProgress(pct) {
+  pct = Math.max(currentPercent, Math.min(100, Math.round(pct)));
+  currentPercent = pct;
+  fillEl.style.width = pct + '%';
+  trainEl.style.left = pct + '%';
+  percentEl.innerText = pct + '%';
+}
+function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
+  if (mapname) document.getElementById('map-name').innerText = 'Карта: ' + mapname;
+  setProgress(12);
+}
+function SetFilesTotal(total) { filesTotal = total; updateFileProgress(); }
+function SetFilesNeeded(needed) { filesNeeded = needed; updateFileProgress(); }
+function DownloadingFile(fileName) {
+  fileCurrentEl.innerText = 'Загрузка: ' + fileName;
+  if (filesNeeded > 0) {
+    filesNeeded = Math.max(0, filesNeeded - 1);
+    updateFileProgress();
+  }
+}
+function updateFileProgress() {
+  if (filesTotal > 0) {
+    const downloaded = Math.max(0, filesTotal - filesNeeded);
+    fileCounterEl.innerText = `${downloaded} / ${filesTotal}`;
+    setProgress(15 + (downloaded / filesTotal) * 65);
+  }
+}
+function SetStatusChanged(status) {
+  const translations = {
+    'Retrieving server info...': 'Получение информации о сервере...',
+    'Getting addon info...': 'Проверка аддонов Workshop...',
+    'Workshop Complete': 'Контент Workshop готов',
+    'Sending client info...': 'Отправка данных клиента...',
+    'Starting Lua...': 'Запуск скриптов Lua...',
+    'Lua Started!': 'Скрипты загружены, вход в игру...'
+  };
+  statusEl.innerText = translations[status] || status;
+  if (status.includes('Workshop')) setProgress(45);
+  if (status.includes('Sending client info')) setProgress(82);
+  if (status.includes('Starting Lua')) setProgress(92);
+  if (status.includes('Lua Started')) setProgress(100);
+}
+setInterval(() => {
+  if (currentPercent < 90 && filesTotal === 0) setProgress(currentPercent + 2);
+}, 1200);
+</script>
+</body>
+</html>
