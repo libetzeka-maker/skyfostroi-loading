@@ -19,7 +19,6 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 #percent-text{color:#00c6ff;font-weight:800;font-family:Consolas,monospace;font-size:19px}
 .track-wrapper{position:relative;width:100%}
 
-/* Независимое плавное движение состава от левого края до правого */
 .train-runner{
   position:absolute;
   bottom:14px;
@@ -110,11 +109,11 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 <div class="train-runner" id="train-runner">
   <div class="car-wrap car-rear">
     <div class="taillight-lens"></div>
-    <img class="train-img" src="https://github.io" alt="Вагон 2">
+    <img class="train-img" src="train.png" alt="Вагон 2">
   </div>
   <div class="coupler"></div>
   <div class="car-wrap car-front">
-    <img class="train-img" src="https://github.io" alt="Вагон 1">
+    <img class="train-img" src="train.png" alt="Вагон 1">
     <div class="headlight-lens"></div>
     <div class="headlight-beam"></div>
   </div>
@@ -129,11 +128,10 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 </div>
 </div>
 <script>
-var baseUrl = 'https://github.io';
 var backgrounds = [
-  baseUrl + '1.jpg',
-  baseUrl + '2.jpg',
-  baseUrl + '3.jpg'
+  '1.jpg',
+  '2.jpg',
+  '3.jpg'
 ];
 
 var i, j, temp;
