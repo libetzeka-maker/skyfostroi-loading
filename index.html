@@ -115,7 +115,7 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 </head>
 <body>
 
-<audio id="bg-music" src="https://github.io" autoplay loop preload="auto"></audio>
+<audio id="bg-music" src="music.ogg" autoplay loop preload="auto"></audio>
 
 <div class="slideshow" id="slideshow"></div>
 <div class="overlay"></div>
@@ -258,3 +258,8 @@ function SetStatusChanged(status) {
   if (status.indexOf('Lua Started') !== -1) setProgress(100);
 }
 setInterval(function() {
+  if (currentPercent < 90 && filesTotal === 0) setProgress(currentPercent + 2);
+}, 1200);
+</script>
+</body>
+</html>
