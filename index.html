@@ -6,60 +6,52 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow:hidden;width:100vw;height:100vh;position:relative}
-.slideshow{position:fixed;inset:0;z-index:1}
-.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1);transition:opacity 1.8s ease-in-out,transform 10s linear}
-.slide.active{opacity:1;transform:scale(1.07)}
-.overlay{position:fixed;inset:0;z-index:2;background:radial-gradient(circle at center,rgba(9,11,16,0.35) 0%,rgba(9,11,16,0.88) 100%)}
-.header-info{position:relative;z-index:3;padding:45px 60px;display:flex;justify-content:space-between;align-items:center}
+.slideshow{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1}
+.slide{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;background-position:center center;background-repeat:no-repeat;opacity:0;-webkit-transform:scale(1);transform:scale(1);-webkit-transition:opacity 1.8s ease-in-out,-webkit-transform 10s linear;transition:opacity 1.8s ease-in-out,transform 10s linear}
+.slide.active{opacity:1;-webkit-transform:scale(1.07);transform:scale(1.07)}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2;background:rgba(9,11,16,0.55);background:radial-gradient(circle at center,rgba(9,11,16,0.35) 0%,rgba(9,11,16,0.88) 100%)}
+.header-info{position:relative;z-index:3;padding:45px 60px;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center}
 .server-title{font-size:44px;font-weight:800;letter-spacing:-0.5px;text-shadow:0 4px 20px rgba(0,0,0,0.8)}
 .map-badge{background:rgba(15,20,32,0.8);border:1px solid rgba(0,198,255,0.4);padding:12px 22px;border-radius:12px;font-size:15px;color:#00c6ff;font-weight:600;box-shadow:0 8px 25px rgba(0,0,0,0.5)}
 .loading-box{position:fixed;left:0;right:0;bottom:22%;width:100%;z-index:4;padding:10px 0}
-.status-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:0 60px;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,0.95);position:relative;z-index:7}
+.status-row{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin-bottom:10px;padding:0 60px;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,0.95);position:relative;z-index:7}
 #status-text{color:#f1f5f9;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85%}
 #percent-text{color:#00c6ff;font-weight:800;font-family:Consolas,monospace;font-size:19px}
 .track-wrapper{position:relative;width:100%}
 
-/* Контейнер двухвагонного состава */
+/* Независимое плавное движение состава от левого края до правого */
 .train-runner{
   position:absolute;
   bottom:14px;
-  left:5%;
-  transform:translateX(-96%);
+  left:0;
   height:58px;
+  display:-webkit-flex;
   display:flex;
+  -webkit-align-items:flex-end;
   align-items:flex-end;
   pointer-events:none;
-  transition:left 0.35s ease-out;
   z-index:6;
+  -webkit-filter:drop-shadow(0 6px 12px rgba(0,0,0,0.85));
   filter:drop-shadow(0 6px 12px rgba(0,0,0,0.85));
+  -webkit-animation:driveTrain 11s linear infinite;
+  animation:driveTrain 11s linear infinite;
 }
 
-.car-wrap{
-  position:relative;
-  height:58px;
-  display:flex;
-  align-items:flex-end;
+@-webkit-keyframes driveTrain {
+  0%   { left: -420px; }
+  100% { left: 100%; }
+}
+@keyframes driveTrain {
+  0%   { left: -420px; }
+  100% { left: 100%; }
 }
 
-.car-wrap img{
-  height:58px;
-  width:auto;
-  display:block;
-}
+.car-wrap{position:relative;height:58px;display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
+.car-wrap img{height:58px;width:auto;display:block}
+.car-rear img{-webkit-transform:scaleX(1);transform:scaleX(1)}
+.car-front img{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.coupler{width:5px;height:5px;background:#1e293b;margin:0 -1px 9px -1px;border-radius:1px;z-index:1}
 
-.car-rear img{transform:scaleX(1)}
-.car-front img{transform:scaleX(-1)}
-
-.coupler{
-  width:5px;
-  height:5px;
-  background:#1e293b;
-  margin:0 -1px 9px -1px;
-  border-radius:1px;
-  z-index:1;
-}
-
-/* Фары прикреплены вплотную к передней стенке кабины (.car-front) */
 .headlight-lens{
   position:absolute;
   right:1px;
@@ -73,18 +65,16 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 }
 .headlight-beam{
   position:absolute;
-  left:calc(100% - 2px);
+  left:100%;
+  margin-left:-2px;
   bottom:9px;
   width:24px;
   height:18px;
   background:linear-gradient(90deg, rgba(255,250,224,0.85) 0%, rgba(255,244,190,0.25) 50%, rgba(255,244,190,0) 100%);
+  -webkit-clip-path:polygon(0 38%, 100% 5%, 100% 95%, 0 62%);
   clip-path:polygon(0 38%, 100% 5%, 100% 95%, 0 62%);
-  filter:blur(1.2px);
-  mix-blend-mode:screen;
   z-index:2;
 }
-
-/* Хвостовые красные огни прикреплены вплотную к задней кабине (.car-rear) */
 .taillight-lens{
   position:absolute;
   left:1px;
@@ -98,8 +88,9 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 }
 
 .progress-track{width:100%;height:14px;background:rgba(255,255,255,0.1);overflow:hidden;position:relative}
-.progress-fill{width:5%;height:100%;background:linear-gradient(90deg,#0072ff,#00c6ff,#38ef7d);background-size:200% 100%;transition:width 0.35s ease-out;animation:gradientMove 2.5s linear infinite;box-shadow:0 0 18px rgba(0,198,255,0.75)}
-.file-info{margin-top:10px;padding:0 60px;font-size:13px;color:#cbd5e1;display:flex;justify-content:space-between;text-shadow:0 2px 8px rgba(0,0,0,0.9)}
+.progress-fill{width:5%;height:100%;background:#00c6ff;background:linear-gradient(90deg,#0072ff,#00c6ff,#38ef7d);background-size:200% 100%;-webkit-transition:width 0.35s ease-out;transition:width 0.35s ease-out;-webkit-animation:gradientMove 2.5s linear infinite;animation:gradientMove 2.5s linear infinite;box-shadow:0 0 18px rgba(0,198,255,0.75)}
+.file-info{margin-top:10px;padding:0 60px;font-size:13px;color:#cbd5e1;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;text-shadow:0 2px 8px rgba(0,0,0,0.9)}
+@-webkit-keyframes gradientMove{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @keyframes gradientMove{0%{background-position:100% 0}100%{background-position:-100% 0}}
 </style>
 </head>
@@ -119,11 +110,11 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 <div class="train-runner" id="train-runner">
   <div class="car-wrap car-rear">
     <div class="taillight-lens"></div>
-    <img class="train-img" src="train.png" alt="Вагон 2">
+    <img class="train-img" src="https://github.io" alt="Вагон 2">
   </div>
   <div class="coupler"></div>
   <div class="car-wrap car-front">
-    <img class="train-img" src="train.png" alt="Вагон 1">
+    <img class="train-img" src="https://github.io" alt="Вагон 1">
     <div class="headlight-lens"></div>
     <div class="headlight-beam"></div>
   </div>
@@ -138,88 +129,55 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 </div>
 </div>
 <script>
-// Автообрезка пустых прозрачных полей вокруг вагона train.png,
-// чтобы фары крепились вплотную к кабине, а вагоны стыковались без зазора
-(function trimTrainTransparency() {
-  const srcImg = new Image();
-  srcImg.crossOrigin = 'anonymous';
-  srcImg.onload = function() {
-    try {
-      const c = document.createElement('canvas');
-      c.width = srcImg.naturalWidth;
-      c.height = srcImg.naturalHeight;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(srcImg, 0, 0);
-      const data = ctx.getImageData(0, 0, c.width, c.height).data;
-      let minX = c.width, minY = c.height, maxX = 0, maxY = 0;
-      for (let y = 0; y < c.height; y++) {
-        for (let x = 0; x < c.width; x++) {
-          if (data[(y * c.width + x) * 4 + 3] > 20) {
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-      if (maxX > minX && maxY > minY) {
-        const trimW = maxX - minX + 1;
-        const trimH = maxY - minY + 1;
-        const out = document.createElement('canvas');
-        out.width = trimW;
-        out.height = trimH;
-        out.getContext('2d').drawImage(c, minX, minY, trimW, trimH, 0, 0, trimW, trimH);
-        const trimmedUrl = out.toDataURL('image/png');
-        document.querySelectorAll('.train-img').forEach(el => el.src = trimmedUrl);
-      }
-    } catch (e) {}
-  };
-  srcImg.src = 'train.png';
-})();
-
-const backgrounds = [
-  '1.jpg',
-  '2.jpg',
-  '3.jpg'
+var baseUrl = 'https://github.io';
+var backgrounds = [
+  baseUrl + '1.jpg',
+  baseUrl + '2.jpg',
+  baseUrl + '3.jpg'
 ];
 
-for (let i = backgrounds.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [backgrounds[i], backgrounds[j]] = [backgrounds[j], backgrounds[i]];
+var i, j, temp;
+for (i = backgrounds.length - 1; i > 0; i--) {
+  j = Math.floor(Math.random() * (i + 1));
+  temp = backgrounds[i];
+  backgrounds[i] = backgrounds[j];
+  backgrounds[j] = temp;
 }
 
-const slideshowEl = document.getElementById('slideshow');
-backgrounds.forEach((src, index) => {
-  const div = document.createElement('div');
-  div.className = 'slide' + (index === 0 ? ' active' : '');
-  div.style.backgroundImage = `url('${src}')`;
+var slideshowEl = document.getElementById('slideshow');
+for (i = 0; i < backgrounds.length; i++) {
+  var div = document.createElement('div');
+  div.className = 'slide' + (i === 0 ? ' active' : '');
+  div.style.backgroundImage = 'url("' + backgrounds[i] + '")';
   slideshowEl.appendChild(div);
-});
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slide');
+}
+
+var currentSlide = 0;
+var slides = document.querySelectorAll('.slide');
 if (slides.length > 1) {
-  setInterval(() => {
-    slides[currentSlide].classList.remove('active');
+  setInterval(function() {
+    slides[currentSlide].className = 'slide';
     currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
+    slides[currentSlide].className = 'slide active';
   }, 6000);
 }
-let filesTotal = 0;
-let filesNeeded = 0;
-let currentPercent = 5;
-const fillEl = document.getElementById('progress-fill');
-const trainEl = document.getElementById('train-runner');
-const percentEl = document.getElementById('percent-text');
-const statusEl = document.getElementById('status-text');
-const fileCurrentEl = document.getElementById('file-current');
-const fileCounterEl = document.getElementById('file-counter');
+
+var filesTotal = 0;
+var filesNeeded = 0;
+var currentPercent = 5;
+var fillEl = document.getElementById('progress-fill');
+var percentEl = document.getElementById('percent-text');
+var statusEl = document.getElementById('status-text');
+var fileCurrentEl = document.getElementById('file-current');
+var fileCounterEl = document.getElementById('file-counter');
+
 function setProgress(pct) {
   pct = Math.max(currentPercent, Math.min(100, Math.round(pct)));
   currentPercent = pct;
   fillEl.style.width = pct + '%';
-  trainEl.style.left = pct + '%';
   percentEl.innerText = pct + '%';
 }
+
 function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
   if (mapname) document.getElementById('map-name').innerText = 'Карта: ' + mapname;
   setProgress(12);
@@ -235,13 +193,13 @@ function DownloadingFile(fileName) {
 }
 function updateFileProgress() {
   if (filesTotal > 0) {
-    const downloaded = Math.max(0, filesTotal - filesNeeded);
-    fileCounterEl.innerText = `${downloaded} / ${filesTotal}`;
+    var downloaded = Math.max(0, filesTotal - filesNeeded);
+    fileCounterEl.innerText = downloaded + ' / ' + filesTotal;
     setProgress(15 + (downloaded / filesTotal) * 65);
   }
 }
 function SetStatusChanged(status) {
-  const translations = {
+  var translations = {
     'Retrieving server info...': 'Получение информации о сервере...',
     'Getting addon info...': 'Проверка аддонов Workshop...',
     'Workshop Complete': 'Контент Workshop готов',
@@ -250,12 +208,12 @@ function SetStatusChanged(status) {
     'Lua Started!': 'Скрипты загружены, вход в игру...'
   };
   statusEl.innerText = translations[status] || status;
-  if (status.includes('Workshop')) setProgress(45);
-  if (status.includes('Sending client info')) setProgress(82);
-  if (status.includes('Starting Lua')) setProgress(92);
-  if (status.includes('Lua Started')) setProgress(100);
+  if (status.indexOf('Workshop') !== -1) setProgress(45);
+  if (status.indexOf('Sending client info') !== -1) setProgress(82);
+  if (status.indexOf('Starting Lua') !== -1) setProgress(92);
+  if (status.indexOf('Lua Started') !== -1) setProgress(100);
 }
-setInterval(() => {
+setInterval(function() {
   if (currentPercent < 90 && filesTotal === 0) setProgress(currentPercent + 2);
 }, 1200);
 </script>
