@@ -155,9 +155,13 @@ body{background-color:#090b10;color:#ffffff;font-family:'Segoe UI',Tahoma,Geneva
 </div>
 <script>
 var music = document.getElementById('bg-music');
+if (music) {
+  music.volume = 0.1;
+  music.loop = true;
+}
 function startMusic() {
   if (!music) return;
-  music.volume = 0.3;
+  music.volume = 0.1;
   var p = music.play();
   if (p !== undefined) {
     p.catch(function() {});
@@ -166,6 +170,10 @@ function startMusic() {
 if (music) {
   music.addEventListener('canplay', startMusic);
   music.addEventListener('canplaythrough', startMusic);
+  music.addEventListener('ended', function() {
+    music.currentTime = 0;
+    startMusic();
+  });
   window.addEventListener('load', startMusic);
   document.addEventListener('click', startMusic);
   setTimeout(startMusic, 400);
@@ -255,11 +263,3 @@ function SetStatusChanged(status) {
   if (status.indexOf('Workshop') !== -1) setProgress(45);
   if (status.indexOf('Sending client info') !== -1) setProgress(82);
   if (status.indexOf('Starting Lua') !== -1) setProgress(92);
-  if (status.indexOf('Lua Started') !== -1) setProgress(100);
-}
-setInterval(function() {
-  if (currentPercent < 90 && filesTotal === 0) setProgress(currentPercent + 2);
-}, 1200);
-</script>
-</body>
-</html>
