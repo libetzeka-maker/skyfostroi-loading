@@ -67,10 +67,10 @@ body{background:#090b10;color:#fff;font-family:'Segoe UI',Tahoma,sans-serif;over
 </div>
 <script>
 var music=document.getElementById('bg-music');
-function startMusic(){if(!music)return;music.volume=0.1;music.loop=true;var p=music.play();if(p!==undefined)p.catch(function(){})}
-if(music){music.volume=0.1;music.loop=true;music.addEventListener('canplay',startMusic);music.addEventListener('ended',function(){music.currentTime=0;startMusic()});window.addEventListener('load',startMusic);document.addEventListener('click',startMusic);setTimeout(startMusic,400)}
+function startMusic(){if(!music)return;music.volume=0.05;music.loop=true;var p=music.play();if(p!==undefined)p.catch(function(){})}
+if(music){music.volume=0.05;music.loop=true;music.addEventListener('canplay',startMusic);music.addEventListener('ended',function(){music.currentTime=0;startMusic()});window.addEventListener('load',startMusic);document.addEventListener('click',startMusic);setTimeout(startMusic,400)}
 
-var backgrounds=['1.jpg','2.jpg','3.jpg','4.jpg'];
+var backgrounds=['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg'];
 for(var i=backgrounds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=backgrounds[i];backgrounds[i]=backgrounds[j];backgrounds[j]=t}
 var slideshowEl=document.getElementById('slideshow');
 for(var k=0;k<backgrounds.length;k++){var d=document.createElement('div');d.className='slide'+(k===0?' active':'');d.style.backgroundImage='url("'+backgrounds[k]+'")';slideshowEl.appendChild(d)}
